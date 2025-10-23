@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Register</title>
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f0f8ff;
+    }
+    form {
+      width: 500px;
+      margin-top: 5px;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background: #f9f9f9;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 10px 15px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: darkgreen;
+    }
+    </style>
+</head>
+<body>
+    
+    <div>
+    <form id="registerform">
+        <h2 align="center">Register Your Course</h2>
+
+        <label for="Name">Name</label>
+        <input type="text" name="name" id="username" required><br>
+
+        <label for="Email">Email</label>
+        <input type="email" name="email" id="emailid" required><br>
+
+        <label>CourseName</label>
+        <input type="text" name="courseName" id="coursename" readonly><br>
+
+        <label>Trainer</label>
+        <input type="text" name="trainer" id="trainer" readonly><br>
+
+        <label>TotalFees</label>
+        <input type="number" name="fees" id="feespay" readonly><br>
+
+        <label for="register-date">RegisterDate</label>
+        <input type="date" name="registerDate" id="registerdate" required><br>
+
+        <label for="payment">Payment</label>
+        <input type="number" name="payFees" id="payfees" placeholder="Enter amount you are paying"><br>
+
+        <button type="submit" onclick="register(event)">Register</button>
+    </form>
+</div>
+
+<script>
+    const urlparam = new URLSearchParams(window.location.search);
+    const courseid = urlparam.get("courseId");
+
+    // Fetch course details from backend
+    fetch(`http://localhost:8030/api/users/courseavailable/${courseid}`)
+        .then(res => res.json())
+        .then(course => {
+            document.getElementById("coursename").value = course.courseName;
+            document.getElementById("trainer").value = course.trainer;
+            document.getElementById("feespay").value = course.fees;
+        });
+
+    function register(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("username").value;
+    const emailid = document.getElementById("emailid").value;
+    const date = document.getElementById("registerdate").value;
+
+    // Correctly parse the total fees from the readonly input
+    const totalFees = parseFloat(document.getElementById("feespay").value);
+    const payfees = parseFloat(document.getElementById("payfees").value);
+
+    // Use totalFees instead of undefined variable
+    const balanceFees = totalFees - payfees;
+
+    const Enrollment = {
+        courseId: courseid,
+        name: name,
+        email: emailid,
+        registerDate: date,
+        payFees: payfees,
+        balanceFees: balanceFees
+    };
+
+    fetch("http://localhost:8030/api/users/registeredStudents", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Enrollment)
+    })
+    .then(res => res.text())
+    .then(msg => {
+        alert(msg);
+        window.location.href = "courses.html";
+    });
+}
+</script>
+</body>
+</html>

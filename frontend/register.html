@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+           
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background:linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.1)),url("https://www.shutterstock.com/image-photo/calm-weather-on-sea-ocean-600nw-2212935531.jpg");
+            background-size: cover;
+        }
+        
+        .container {
+            background: rgb(143, 158, 160); 
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            align-items: center;
+            background: #04b8b8;
+            color: rgb(6, 5, 5);
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #218838;
+        }
+        p {
+            text-align: center;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .logo {
+            text-decoration: done;
+            margin-left: 10px;
+            color: blue;
+            margin-top: 10px;
+        }
+        .navbar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #04b8b8;
+}
+
+.nav a{
+           text-decoration: none;
+            color: rgb(20, 19, 19);
+            padding:5px 20px;
+            font-size: 20px ;
+            background:rgb(65, 170, 193);
+            border-radius: 8px;
+}
+
+
+    </style>
+</head>
+<body>
+   <div class="navbar">
+        <a href="dashboard.html" > 👈Go Home</a>
+    </div>
+        
+        
+    
+    <div class="container">
+        <h2>Student Registration</h2>
+        <form>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+            <button type="submit" onclick="registerUser(event)">Register</button>
+
+        </form>
+        <p>Already registered? <a  class="login" href="login.html">Login here</a></p>
+    </div>
+    
+
+    <script>
+    function registerUser(event) {
+        //Prevent form from submitting and reloading page
+         event.preventDefault();
+
+        // Get input values
+        let Username = document.getElementById("name").value;
+        let Emailid = document.getElementById("email").value;
+        let Phonenumber = document.getElementById("phone").value;
+        let Password = document.getElementById("password").value;
+
+
+
+        // Create user object
+        let userData = {
+            name: Username,
+            email: Emailid,
+            phone: Phonenumber,
+            password: Password
+        };
+
+        // Send data to backend
+        fetch("http://localhost:8030/api/users/registerdetails", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(userData)
+        })
+        .then(res => res.text())
+        .then(msg => {
+            alert(msg);
+            window.location.href = "login.html";
+        })
+        
+    }
+</script>
+
+</body>
+</html>

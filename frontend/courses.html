@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Courses</title>
+    <style>
+        td {
+        border: 1px solid #ddd;
+        padding: 25px;
+        text-align: center;
+        font-size: 15px;
+        color: rgb(15, 17, 18);
+       background-color: #5b9192d2; /* Light Grey */
+
+    }
+    tr {
+    background-color: #052834;
+    color: aliceblue; /* Medium Grey */
+}
+    </style>
+</head>
+<body>
+    <h2 align="center">Available Courses</h2>
+    <table align="center" border="1">
+        <thead>
+            <tr align="center" >
+                <th width="100">CourseId</th>
+                <th width="200">Course Name</th>
+                <th width="500">Description</th>
+                <th width="200">Trainer</th>
+                <th width="100">Duration</th>
+                <th width="150">Fees</th>
+                <th width="150">Action</th>
+            </tr>
+        </thead>
+        <tbody  align="center" id="courseTable"></tbody>
+    </table>
+
+    <script type="text/javascript">
+        window.onload=function()
+        {
+            showcourses()
+        };
+
+        function showcourses()
+        {
+            fetch("http://localhost:8030/api/users/availablecourses")
+            .then((response)=> response.json())
+            .then((courses)=> {
+                const datatable=document.getElementById("courseTable")
+                courses.forEach(course=>{
+                var row=`
+            <tr>
+                    <td>${course.courseId}</td>
+                    <td>${course.courseName}</td>
+                    <td>${course.courseDescription}</td>
+                    <td>${course.trainer}</td>
+                    <td>${course.duration}</td>
+                    <td>${course.fees}</td>
+                    <td>
+                            <a href="register-course.html?courseId=${course.courseId}">
+                                <button>Enroll</button>
+                            </a>
+            </tr>`;
+                     
+                    datatable.innerHTML+=row;
+            });
+            
+            })
+
+        }
+
+    </script>
+
+</body>
+</html>

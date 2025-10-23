@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fees Payment</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f9f9f9; }
+        .container { background: white; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; }
+        h2 { text-align: center; }
+        label { display: block; margin-top: 10px; }
+        input { width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; }
+        button { margin-top: 15px; width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #218838; }
+        p { margin-top: 15px; text-align: center; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Course Fee Payment</h2>
+
+        
+
+        <label for="paid">Enter Paid Amount:</label>
+        <input type="number" id="paid" placeholder="Enter amount you want to pay">
+
+        <button onclick="calculateBalance()">Pay</button>
+
+        <p id="message"></p>
+        <p><a href="dashboard.html">Back to Dashboard</a></p>
+    </div>
+
+    <script>
+        // Read from localStorage
+        const courseName = localStorage.getItem('courseName');
+        const totalFee = parseFloat(localStorage.getItem('totalFee'));
+
+        document.getElementById('courseName').innerText = courseName;
+        document.getElementById('totalFee').innerText = `₹${totalFee}`;
+
+        function calculateBalance() {
+            const paidAmount = parseFloat(document.getElementById('paid').value);
+
+            if (isNaN(paidAmount) || paidAmount <= 0) {
+                document.getElementById('message').innerText = "Please enter a valid amount.";
+                return;
+            }
+
+            if (paidAmount > totalFee) {
+                document.getElementById('message').innerText = "You cannot pay more than total fee.";
+                return;
+            }
+
+            const balance = totalFee - paidAmount;
+            document.getElementById('message').innerText =
+                `Payment successful! Your remaining balance is ₹${balance}.`;
+        }
+    </script>
+</body>
+</html>

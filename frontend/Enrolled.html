@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrolled students</title>
+
+    <style>
+         td {
+        border: 1px solid #ddd;
+        padding: 25px;
+        text-align: center;
+        font-size: 15px;
+        color: rgb(15, 17, 18);
+       background-color: #5b9192d2; /* Light Grey */
+
+    }
+    tr {
+    background-color: #052834;
+    color: aliceblue; 
+    padding:25px;
+    }
+
+    h2{
+        color: black;
+        text-align: center;
+    }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="dashboard.html" > 👈Go Home</a>
+    </div>
+    <div>
+        <h2>Enrolled Students</h2>
+    </div>
+    <table align="center" border="1px">
+        <thead>
+            <tr align="center" border=1px">
+            <th width="100px">Id</th>
+            <th width="200px">CourseId</th>
+            <th width="200px">Name</th>
+            <th width="250px">Email</th>
+            <th width="200px">Register_Date</th>
+            <th width="150px">Fees</th>
+            <th width="150px">PayFees</th>
+            <th width="150px">BalanceFees</th>
+            </tr>
+        </thead>
+        <tbody  align="center" height="50vh" id="enrolledstudents"></tbody>
+    </table>
+    <script type="text/javascript">
+        window.onload=function()
+        {
+            show()
+        };
+
+        function show()
+        {
+            fetch("http://localhost:8030/api/users/registerstudentsdetails")
+            .then((res)=>res.json())
+            .then((register)=>
+        {
+              const table=document.getElementById("enrolledstudents")
+              register.forEach(register=>{
+                var row=`
+            <tr>
+                    <td>${register.id}</td>
+                    <td>${register.courseId}</td>
+                    <td>${register.name}</td>
+                    <td>${register.email}</td>
+                    <td>${register.registerDate}</td>
+                    <td>${register.fees}</td>
+                    <td>${register.payFees}</td>
+                    <td>${register.balancefees}</td>
+                    <td>
+            </tr>`;
+            table.innerHTML+=row;
+        });
+        })
+    }
+    </script>
+    
+</body>
+</html>
